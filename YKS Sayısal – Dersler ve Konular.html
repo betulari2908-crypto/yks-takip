@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>YKS Sayısal – Dersler ve Konular</title>
+<meta name="claude:search" content="YKS Sayısal alanı için ders ve konu rehberi. TYT ve AYT'de her dersten kaç soru geldiğini gösterir, konuları listeler ve en çok soru gelen konuları kırmızı işaretler. Sade kart tasarımı, açık ve koyu temalı.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1d2433;--mu:#667085;--bd:#e3e6ee;--tyt:#2563eb;--ayt:#7c3aed;--hot:#dc2626;--hotbg:#fee2e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151c;--card:#1b2030;--tx:#e8ebf3;--mu:#98a1b5;--bd:#2c3347;--tyt:#60a5fa;--ayt:#a78bfa;--hot:#f87171;--hotbg:#4a1d1d}}
+:root[data-theme="dark"]{--bg:#12151c;--card:#1b2030;--tx:#e8ebf3;--mu:#98a1b5;--bd:#2c3347;--tyt:#60a5fa;--ayt:#a78bfa;--hot:#f87171;--hotbg:#4a1d1d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+main{max-width:960px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.6rem;margin:0 0 4px}
+.sub{color:var(--mu);margin:0 0 16px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem;margin-bottom:20px}
+.hotdot{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--hotbg);color:var(--hot);font-weight:600}
+h2{font-size:1.2rem;margin:26px 0 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tot{font-size:.85rem;font-weight:600;padding:2px 10px;border-radius:99px;color:#fff}
+.tyt .tot{background:var(--tyt)}.ayt .tot{background:var(--ayt)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.card h3{margin:0 0 8px;font-size:1.02rem;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.n{font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.tyt .n{background:color-mix(in srgb,var(--tyt) 15%,transparent);color:var(--tyt)}
+.ayt .n{background:color-mix(in srgb,var(--ayt) 15%,transparent);color:var(--ayt)}
+ul{margin:0;padding-left:18px}
+li{margin:2px 0;font-size:.93rem}
+li.hot{color:var(--hot);font-weight:700}
+.note{color:var(--mu);font-size:.82rem;margin-top:24px}
+.cd{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px}
+.cd div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;text-align:center}
+.cd b{display:block;font-size:2.4rem;line-height:1.1}
+.cd span{color:var(--mu);font-size:.9rem}
+.cd .t b{color:var(--tyt)}.cd .a b{color:var(--ayt)}
+</style>
+</head>
+<body>
+<main>
+<div style="display:flex;justify-content:flex-end;margin-bottom:8px"><claude-share></claude-share></div>
+<h1>YKS Sayısal: Dersler ve Konular</h1>
+<p class="sub">Sayısal alanda iki oturum var: önce TYT (120 soru), sonra AYT (80 soru).</p>
+<div class="cd"><div class="t"><span>TYT’ye (19 Haziran 2027)</span><b id="dT">-</b><span>gün kaldı</span></div><div class="a"><span>AYT’ye (20 Haziran 2027)</span><b id="dA">-</b><span>gün kaldı</span></div></div>
+<div class="legend"><span><span class="hotdot">Kırmızı</span> = geçmiş yıllarda en çok soru gelen konular</span></div>
+<div id="app"></div>
+<p class="note">Not: Soru sayıları ÖSYM'nin güncel dağılımına göredir. Kırmızı konular, yayımlanmış çıkmış soru analizlerine dayanan yaklaşık bir sıralamadır; kesin değildir.</p>
+</main>
+<script>
+var D=[
+{k:"tyt",t:"TYT (Temel Yeterlilik Testi)",tot:"120 soru",c:[
+{a:"Türkçe",q:40,s:["!Paragraf","Sözcükte anlam","Cümlede anlam","Ses bilgisi","Yazım kuralları","Noktalama işaretleri","Sözcük türleri","Cümlenin ögeleri","Anlatım bozuklukları"]},
+{a:"Temel Matematik",q:"30 Matematik + 10 Geometri",s:["!Problemler","!Fonksiyonlar","!Olasılık","Temel kavramlar","Sayı basamakları","Bölme ve bölünebilme","EBOB-EKOK","Rasyonel sayılar","Denklemler ve eşitsizlikler","Üslü ve köklü sayılar","Permütasyon-kombinasyon","Veri ve istatistik","!Geometri: Üçgenler","Geometri: Dörtgenler","Geometri: Çember ve daire","Geometri: Analitik geometri"]},
+{a:"Fizik",q:7,s:["!Kuvvet ve hareket","!Elektrik ve manyetizma","Isı ve sıcaklık","Basınç ve kaldırma","Optik","Dalgalar"]},
+{a:"Kimya",q:7,s:["!Kimyasal hesaplamalar","Atom ve periyodik sistem","Kimyasal türler arası etkileşimler","Maddenin hâlleri","Karışımlar","Asitler, bazlar, tuzlar"]},
+{a:"Biyoloji",q:6,s:["!Kalıtım","Hücre","Canlıların sınıflandırılması","Ekosistem","Sindirim, dolaşım, solunum"]},
+{a:"Tarih",q:5,s:["!Osmanlı Devleti","!Milli Mücadele","İlk Türk devletleri","İslam tarihi","Atatürk dönemi"]},
+{a:"Coğrafya",q:5,s:["Harita bilgisi","İklim","Yeryüzü şekilleri","Nüfus ve yerleşme","Ekonomik faaliyetler"]},
+{a:"Felsefe",q:5,s:["Bilgi felsefesi","Varlık felsefesi","Ahlak felsefesi","Mantık"]},
+{a:"Din Kültürü",q:5,s:["İnanç esasları","İbadetler","Hz. Muhammed'in hayatı","Ahlak ve değerler"]}
+]},
+{k:"ayt",t:"AYT (Alan Yeterlilik Testi: Sayısal)",tot:"80 soru",c:[
+{a:"Matematik",q:40,s:["!Türev","!İntegral","!Fonksiyonlar","!Trigonometri","Limit ve süreklilik","Logaritma","Diziler","Polinomlar","İkinci dereceden denklemler","Olasılık","Analitik geometri","Çember, daire, katı cisimler"]},
+{a:"Fizik",q:14,s:["!Elektrik ve manyetizma","!Dalgalar","Vektörler","Newton'un hareket yasaları","İş, enerji, güç","Çembersel hareket","Basit harmonik hareket","Modern fizik"]},
+{a:"Kimya",q:13,s:["!Organik kimya","!Kimyasal tepkimelerde hız","Gazlar","Çözeltiler","Kimyasal denge","Elektrokimya","Kimyasal tepkimelerde enerji","Modern atom teorisi"]},
+{a:"Biyoloji",q:13,s:["!Kalıtımın genel ilkeleri","!Canlılarda enerji dönüşümleri","Genden proteine","Sinir sistemi","Endokrin sistem","Duyu organları","Bitki biyolojisi","Komünite ve popülasyon ekolojisi"]}
+]}
+];
+function gun(y,m,d){var n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),b=new Date(y,m,d);return Math.round((b-a)/864e5)}
+function say(id,v){document.getElementById(id).textContent=v>0?v:(v===0?"Bugün!":"Geçti")}
+function guncelle(){say("dT",gun(2027,5,19));say("dA",gun(2027,5,20))}
+guncelle();setInterval(guncelle,60000);
+var h="";
+D.forEach(function(g){
+h+='<section class="'+g.k+'"><h2>'+g.t+' <span class="tot">'+g.tot+'</span></h2><div class="grid">';
+g.c.forEach(function(c){
+h+='<div class="card"><h3>'+c.a+' <span class="n">'+c.q+(typeof c.q==="number"?" soru":"")+'</span></h3><ul>';
+c.s.forEach(function(x){var hot=x.charAt(0)==="!";h+='<li'+(hot?' class="hot"':'')+'>'+(hot?x.slice(1):x)+'</li>'});
+h+='</ul></div>'});
+h+='</div></section>'});
+document.getElementById("app").innerHTML=h;
+</script>
+</body>
+</html>
